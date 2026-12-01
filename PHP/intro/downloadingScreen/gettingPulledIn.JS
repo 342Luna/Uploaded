@@ -1,7 +1,17 @@
 const canvas = document.getElementById('warpCanvas');
 const ctx = canvas.getContext('2d');
 const fadeOverlay = document.getElementById('fade-overlay');
+const fadeInOverlay = document.getElementById('fade-in-overlay');
 
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    fadeInOverlay.classList.add('hidden');
+  }, 1000);
+});
+
+setTimeout(() => {
+  fadeOverlay.classList.add('active');
+}, 4000);
 let width, height, centerX, centerY;
 
 function resize() {
@@ -108,7 +118,7 @@ animate();
 // 7.5s transition trigger
 setTimeout(() => {
   fadeOverlay.classList.add('active');
-}, 3000);
+}, 6000);
 
 //random spawn
 function handleWakeUp() {
